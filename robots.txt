@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://issaahmedsaifqasim.github.io/nizam-arabic/sitemap.xml

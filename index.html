@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Nizam Arabic - نظام دبلوماسي متكامل لإدارة المستندات والملفات والمصادر والصور وتحسين العروض بجودة عالية الدقة.">
+<title>Nizam Arabic - النظام الدبلوماسي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:#0a0a0a;color:#fff}
+a{color:#7dd3fc}header{background:linear-gradient(180deg,#111,#000);border-bottom:2px solid #d4af37;padding:18px 14px;text-align:center;position:sticky;top:0;z-index:10}
+.logo{font-size:42px}.title{font-size:28px;font-weight:900;color:#d4af37;margin:6px 0 2px}.sub{color:#4ade80;font-weight:700}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+nav button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+nav button.active{background:#d4af37;color:#000;border-color:#d4af37}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin:12px 0}
+.card h2{margin:0 0 8px;color:#d4af37}.gold{color:#d4af37}.green{color:#4ade80}.blue{color:#7dd3fc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.item{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:14px}
+.item b{display:block;margin-bottom:6px}.pill{display:inline-block;background:#0f2a1a;color:#4ade80;border:1px solid #4ade80;padding:4px 10px;border-radius:999px;font-size:12px}
+.btn{background:#d4af37;color:#000;border:0;padding:11px 16px;border-radius:999px;font-weight:900;cursor:pointer;width:100%;margin-top:8px}
+.btn2{background:#0ea5e9;color:#fff}.btn3{background:#22c55e;color:#000}
+input,select{width:100%;background:#0f0f0f;color:#fff;border:1px solid #333;border-radius:10px;padding:11px;margin:6px 0}
+.hidden{display:none}.seal{text-align:center;border:2px dashed #d4af37;border-radius:16px;padding:16px;color:#d4af37;font-weight:900}
+footer{text-align:center;color:#999;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚖️ 👑</div>
+<div class="title">Nizam Arabic — النظام الدبلوماسي</div>
+<div class="sub">مستندات • ملفات • مصادر • صور • تحسين عروض • HD</div>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 الرئيسية</button>
+<button onclick="show('folders',this)">📁 المجلدات</button>
+<button onclick="show('docs',this)">📄 المستندات</button>
+<button onclick="show('add',this)">➕ إضافة جديد</button>
+<button onclick="show('client',this)">👁️ بوابة العميل</button>
+</nav>
+</header>
+<main class="wrap">
+<section id="home">
+<div class="card"><h2>مرحباً بك في Nizam Arabic 🌐✨</h2><p>نظام دبلوماسي متكامل لإدارة وتنظيم وتحسين مستنداتك وملفاتك ومصادرك وصورك بجودة عالية.</p><div class="seal">NIZAM • ختم دبلوماسي • بصمة معتمدة • تفعيل HD</div>
+<p style="margin-top:12px"><span class="pill">● مفعّل</span> <span class="pill">● HD</span> <span class="pill">● PWA قابل للتثبيت</span></p>
+</div>
+<div class="grid">
+<div class="item"><b>📁 7 مجلدات جاهزة</b><span class="green">منظمة ومثبتة</span></div>
+<div class="item"><b>📄 تحسين العروض</b><span class="gold">جودة عالية HD</span></div>
+<div class="item"><b>💾 التخزين</b><span class="blue">مصادر وملفات وصور</span></div>
+<div class="item"><b>👁️ بوابة العميل</b><span>عرض فقط</span></div>
+</div>
+<div class="card"><h2>روابط النظام</h2>
+<p>📍 <a href="https://maps.app.goo.gl/yVC7FmwoTn8KyMXW6?g_st=ac" target="_blank" rel="noopener">موقعنا على Google Maps</a></p>
+<p>💻 <a href="https://github.com/Alnizamdmh/Nizamdmh10" target="_blank" rel="noopener">مستودع GitHub</a></p>
+<p>🌐 <a href="https://issaahmedsaifqasim.github.io/nizam-arabic/">الموقع الرسمي</a></p>
+</div>
+</section>
+<section id="folders" class="hidden">
+<div class="card"><h2>📁 المجلدات</h2><p>اضغط تثبيت لأي مجلد. يمكنك إضافة مجلد جديد من تبويب "إضافة جديد".</p></div>
+<div class="grid" id="folderGrid"></div>
+</section>
+<section id="docs" class="hidden">
+<div class="card"><h2>📄 المستندات والملفات</h2><p>كل المستندات مفعّلة ومحسّنة. أضف مستنداً جديداً من تبويب الإضافة.</p></div>
+<div id="docList"></div>
+</section>
+<section id="add" class="hidden">
+<div class="card"><h2>➕ إضافة مجلد / ملف / مستند / صورة</h2>
+<label for="fType">نوع العنصر</label><select id="fType"><option>مجلد</option><option>ملف</option><option>مستند</option><option>صورة</option></select>
+<label for="fTitle">العنوان</label><input id="fTitle" placeholder="مثال: عقد شراكة - 2026">
+<label for="fDesc">الوصف / الرابط</label><input id="fDesc" placeholder="وصف أو رابط Google Drive">
+<button class="btn" onclick="addItem()">حفظ وإضافة ✅</button>
+<button class="btn btn2" onclick="addExample()">إضافة مثال جاهز</button>
+<p id="addMsg" class="green"></p></div>
+</section>
+<section id="client" class="hidden">
+<div class="card"><h2>👁️ بوابة العميل - عرض فقط</h2><p>العملاء يشاهدون المستندات المعتمدة فقط، بدون تعديل.</p><div class="seal">عرض فقط • View Only</div></div>
+<div id="clientList"></div>
+</section>
+<div class="card"><h2>📦 الباقات - عرض فقط</h2><div class="grid"><div class="item"><b>أساسية</b>مجلدات + مستندات</div><div class="item"><b>ذهبية ⭐ الأكثر طلباً</b>تفعيل HD + ختم + بصمة</div><div class="item"><b>دبلوماسية 👑</b>كل المزايا + أولوية</div></div></div>
+</main>
+<footer>Nizam Arabic © 2026 • النظام الدبلوماسي المتكامل</footer>
+<script>
+let folders=JSON.parse(localStorage.getItem('nizam_folders')||'null')||[
+{title:'المستندات الرسمية',desc:'عقود ووثائق معتمدة',pinned:true},
+{title:'العروض والتحسين',desc:'عروض محسنة HD',pinned:true},
+{title:'المصادر والمراجع',desc:'مصادر موثقة',pinned:false},
+{title:'الصور والوسائط',desc:'صور عالية الجودة',pinned:false},
+{title:'ملفات Drive',desc:'مستوردة من Google Drive',pinned:true},
+{title:'العملاء',desc:'ملفات العملاء - عرض فقط',pinned:false},
+{title:'الأرشيف',desc:'أرشيف النظام',pinned:false}];
+let docs=JSON.parse(localStorage.getItem('nizam_docs')||'null')||[
+{title:'عرض تقديمي دبلوماسي',desc:'محسّن HD • ختم NIZAM'},
+{title:'ملف تعريف النظام',desc:'مفعّل • جودة عالية'}];
+function save(){localStorage.setItem('nizam_folders',JSON.stringify(folders));localStorage.setItem('nizam_docs',JSON.stringify(docs));render();}
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function escapeHtml(value){const el=document.createElement('span');el.textContent=String(value);return el.innerHTML;}
+function render(){
+document.getElementById('folderGrid').innerHTML=folders.map((f,i)=>`<div class="item"><b>📁 ${escapeHtml(f.title)}</b><span>${escapeHtml(f.desc)}</span><br><span class="pill">${f.pinned?'📌 مثبّت':'📁 مجلد'}</span><button class="btn" onclick="togglePin(${i})">${f.pinned?'إلغاء التثبيت':'تثبيت 📌'}</button><button class="btn btn3" onclick="enhance(${i})">تحسين ✨</button></div>`).join('');
+document.getElementById('docList').innerHTML=docs.map(d=>`<div class="card"><b>📄 ${escapeHtml(d.title)}</b><p>${escapeHtml(d.desc)}</p><span class="pill">مفعّل ✅</span></div>`).join('');
+document.getElementById('clientList').innerHTML=docs.map(d=>`<div class="card"><b>👁️ ${escapeHtml(d.title)}</b><p>${escapeHtml(d.desc)} — عرض فقط</p></div>`).join('');
+}
+function togglePin(i){folders[i].pinned=!folders[i].pinned;save();}
+function enhance(i){alert('تم تحسين: '+folders[i].title+' • HD ✅');}
+function addItem(){let t=document.getElementById('fTitle').value.trim();let d=document.getElementById('fDesc').value.trim();let ty=document.getElementById('fType').value;if(!t){alert('اكتب العنوان أولاً');return;}if(ty==='مجلد')folders.unshift({title:t,desc:d||'مجلد جديد',pinned:false});else docs.unshift({title:t,desc:(d||'جديد')+' • مفعّل ✅'});document.getElementById('addMsg').textContent='تمت الإضافة بنجاح ✅';document.getElementById('fTitle').value='';document.getElementById('fDesc').value='';save();}
+function addExample(){folders.unshift({title:'مجلد تجريبي جاهز',desc:'مثال جاهز للتجربة',pinned:true});save();document.getElementById('addMsg').textContent='تمت إضافة المثال الجاهز ✅';}
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
